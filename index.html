@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="Daily overview">
+      <div>
+        <p class="eyebrow">Personal productivity</p>
+        <h1>Daily Tasks</h1>
+      </div>
+      <div class="date-controls" aria-label="Select day">
+        <button class="icon-button" id="prevDay" aria-label="Previous day" title="Previous day">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <input id="taskDate" type="date" aria-label="Task date">
+        <button class="icon-button" id="nextDay" aria-label="Next day" title="Next day">
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="metrics-grid" aria-label="Productivity summary">
+      <article class="metric-card score-card">
+        <span class="metric-label">Productivity</span>
+        <strong id="productivityScore">0%</strong>
+        <div class="progress-track" aria-hidden="true">
+          <span id="scoreBar"></span>
+        </div>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Tasks done</span>
+        <strong id="completedCount">0 / 0</strong>
+        <small id="completionNote">Add your first task</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Focus time</span>
+        <strong id="focusTime">0m</strong>
+        <small>Completed estimates</small>
+      </article>
+      <article class="metric-card">
+        <span class="metric-label">Priority wins</span>
+        <strong id="priorityWins">0</strong>
+        <small>High priority completed</small>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <form class="task-form" id="taskForm" aria-label="Add a task">
+        <div class="form-row title-row">
+          <label for="taskTitle">Task</label>
+          <input id="taskTitle" type="text" autocomplete="off" placeholder="What needs to get done?" required>
+        </div>
+        <div class="form-row">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="taskMinutes">Minutes</label>
+          <input id="taskMinutes" type="number" min="5" max="480" step="5" value="30">
+        </div>
+        <button class="primary-button" type="submit">Add task</button>
+      </form>
+
+      <div class="task-panel">
+        <div class="panel-header">
+          <div>
+            <h2 id="dayLabel">Today</h2>
+            <p id="daySubtext">Plan the day, then check things off.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="clearCompleted" class="secondary-button" type="button">Clear done</button>
+            <button id="exportData" class="secondary-button" type="button">Export</button>
+            <label class="secondary-button import-label" for="importData">Import</label>
+            <input id="importData" class="visually-hidden" type="file" accept="application/json">
+          </div>
+        </div>
+
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="open">Open</button>
+          <button class="filter-button" type="button" data-filter="done">Done</button>
+        </div>
+
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <div id="emptyState" class="empty-state">
+          <strong>No tasks for this day</strong>
+          <span>Add a task above to start tracking your productivity.</span>
+        </div>
+      </div>
+
+      <aside class="insights-panel" aria-label="Weekly insight">
+        <div class="panel-header compact">
+          <div>
+            <h2>Last 7 Days</h2>
+            <p>Completion trend</p>
+          </div>
+        </div>
+        <div id="weekChart" class="week-chart"></div>
+        <div class="reflection">
+          <label for="dailyNote">Daily note</label>
+          <textarea id="dailyNote" rows="6" placeholder="What went well today?"></textarea>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task-item">
+      <label class="task-check">
+        <input type="checkbox">
+        <span></span>
+      </label>
+      <div class="task-main">
+        <strong></strong>
+        <div class="task-meta"></div>
+      </div>
+      <button class="delete-button" type="button" aria-label="Delete task" title="Delete task">×</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
